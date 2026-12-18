@@ -59,9 +59,14 @@ def main():
         url = meta.get('webpage_url') or a.src
         for at in a.at:
             out = os.path.join(a.out, f'{int(at)}.mp4')
-            sp.run(['yt-dlp', '--no-progress', '-f', f'{a.video}+{a.audio}/bv*[height<=720]+ba', '--merge-output-format', 'mp4',
+            for n in range(3):  # YouTube 偶爾整個請求失敗，重試就好
+                r = sp.run(['yt-dlp', '--no-progress', '-f', f'{a.video}+{a.audio}/bv*[height<=720]+ba', '--merge-output-format', 'mp4',
                     '--download-sections', f'*{max(0, at - a.before):g}-{at + a.after:g}',
-                    '--force-keyframes-at-cuts', '-o', out, '--force-overwrites', url], check=True)
+                    '--force-keyframes-at-cuts', '-o', out, '--force-overwrites', url])
+                if r.returncode == 0 and os.path.exists(out):
+                    break
+            else:
+                sys.exit('yt-dlp 三次都失敗：' + out)
             print(out)
         return
     tmp = os.path.join(a.out, '.frags')
