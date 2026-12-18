@@ -23,6 +23,7 @@ pip install pillow opencv-python openai-whisper
 | `scripts/words.py` | whisper 逐字時間，決定剪點與字幕分句 |
 | `scripts/render.py` | 依 cuts.json 合成短片、封面、縮圖 |
 | `scripts/concat.sh` | 同一個梗的幾段接成一支 |
+| `scripts/end_tag.py` | 片尾疊頻道帳號字卡，不加長片長 |
 
 ## 授權
 
